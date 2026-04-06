@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRAVITH ZERO - High Speed Arcade</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- FUNDO ANIMADO (RETROWAVE GRID) -->
+        <div class="bg-grid"></div>
+
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+            <div class="score-container">
+                <span class="label">SCORE</span>
+                <span id="score-value">00000</span>
+            </div>
+            <div class="coin-container">
+                <span class="label">COINS</span>
+                <span id="coin-value">0</span>
+            </div>
+            <div class="gravity-status">
+                <span class="label">GRAVITY</span>
+                <span id="gravity-value">NORMAL</span>
+            </div>
+        </div>
+
+        <canvas id="game-canvas"></canvas>
+
+        <!-- MENU PRINCIPAL -->
+        <div id="screen-menu" class="overlay">
+            <h1 class="neon-title">GRAVITH<span class="title-zero">ZERO</span></h1>
+            <p class="menu-hint">SINTA A VELOCIDADE</p>
+            <div class="menu-buttons">
+                <button id="btn-start" class="primary-btn">INICIAR [ESPAÇO]</button>
+                <button id="btn-shop" class="secondary-btn">CYBER SHOP</button>
+            </div>
+            <div class="footer-hint">[ESPAÇO] PARA INVERTER A GRAVIDADE</div>
+        </div>
+
+        <!-- LOJA (ABAS) -->
+        <div id="screen-shop" class="overlay hidden">
+            <h2 class="neon-title-small">CYBER SHOP</h2>
+            <div class="balance-display">CRÉDITOS: <span id="shop-balance">0</span> 💎</div>
+            
+            <div class="shop-tabs">
+                <button class="tab-btn active" data-tab="upgrades">UPGRADES</button>
+                <button class="tab-btn" data-tab="skins">SKINS</button>
+            </div>
+
+            <!-- TAB: UPGRADES -->
+            <div id="tab-upgrades" class="shop-content">
+                <div class="shop-grid">
+                    <div class="shop-item" data-id="shield" data-price="50">
+                        <h3>ESCUDO NEON</h3>
+                        <p>Ignore a próxima colisão.</p>
+                        <button class="buy-btn">50 CRÉDITOS</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: SKINS -->
+            <div id="tab-skins" class="shop-content hidden">
+                <div class="shop-grid">
+                    <div class="shop-item" data-id="skin_origin" data-price="0">
+                        <h3>ORIGIN</h3>
+                        <p>O losango clássico.</p>
+                        <button class="equip-btn">EQUIPAR</button>
+                    </div>
+                    <div class="shop-item" data-id="skin_block" data-price="150">
+                        <h3>NEON BLOCK</h3>
+                        <p>Forma geométrica sólida.</p>
+                        <button class="buy-btn">150 CRÉDITOS</button>
+                    </div>
+                    <div class="shop-item" data-id="skin_triangle" data-price="300">
+                        <h3>CYBER TRI</h3>
+                        <p>Aerodinâmica agressiva.</p>
+                        <button class="buy-btn">300 CRÉDITOS</button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btn-close-shop" class="close-btn">VOLTAR</button>
+        </div>
+
+        <!-- GAME OVER -->
+        <div id="screen-gameover" class="overlay hidden">
+            <h2 class="neon-text-red">SYSTEM CRASH</h2>
+            <div class="final-stats">
+                <div class="stat">SCORE: <span id="final-score-value">0</span></div>
+                <div class="stat">COINS: <span id="final-coins-value">0</span></div>
+            </div>
+            <p>REINICIAR EM [ESPAÇO]</p>
+            <div id="ranking-container">
+                <h3>LEGENDS</h3>
+                <ul id="ranking-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/EventSystem.js"></script>
+    <script src="js/GravityStrategy.js"></script>
+    <script src="js/ObstacleFactory.js"></script>
+    <script src="js/Player.js"></script>
+    <script src="js/GameManager.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
